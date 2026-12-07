@@ -8,7 +8,7 @@ THEME = "maxwell"
 AUTHOR = "Dion Häfner"
 SITENAME = "dionhaefner.github.io"
 SITEURL = ""
-SITESUBTITLE = ""
+SITESUBTITLE = "Learnable, differentiable simulation"
 
 PATH = "content"
 
@@ -87,7 +87,7 @@ MAXWELL_SINGLEAUTHOR = True
 if MAXWELL_SINGLEAUTHOR:
     AUTHOR_SAVE_AS = ""
 
-MAXWELL_SITE_DESCRIPTION = "Dion Häfner • About me • Blog"
+MAXWELL_SITE_DESCRIPTION = "Dion Häfner is a physicist and research engineer working on making real-world simulation pipelines differentiable and learnable."
 MAXWELL_COPYRIGHT = "&copy; Dion Häfner 2016&ndash;Inf"
 
 # Metadata
