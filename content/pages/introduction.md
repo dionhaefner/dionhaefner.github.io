@@ -4,7 +4,7 @@ Save_as:
 
 I'm Dion, a programming scientist and scientific programmer. I build systems that help humans understand and navigate the physical world, and I'm happiest where research, engineering, and craft meet.
 
-These days I lead R&D at <a href="https://pasteurlabs.ai" target="_blank">Pasteur Labs</a>, where my team and I work on making real-world simulation pipelines differentiable and learnable. Before that, I did a PhD in physical oceanography at the Niels Bohr Institute in Copenhagen, built the <a href="https://github.com/team-ocean/veros" target="_blank">Veros</a> ocean model, and used machine learning to discover a model of real-world rogue waves.
+These days I lead R&D at <a href="https://pasteurlabs.ai" target="_blank">Pasteur Labs</a>, where my team and I work on making real-world simulation pipelines differentiable and learnable. Before that, I did a PhD in physical oceanography at the Niels Bohr Institute in Copenhagen, built the <a href="https://github.com/team-ocean/veros" target="_blank">Veros</a> ocean model, and used machine learning to discover a model of real-world rogue waves. You can read more about my work on the [research page]({filename}/pages/research.md).
 
 If you want to learn more about me:
 
@@ -19,6 +19,7 @@ If you want to learn more about me:
 - [The totally reasonable effectiveness of execution-driven science]({filename}/blog/execution-driven-science.md), on how we do research at Pasteur Labs
 - <a href="https://docs.pasteurlabs.ai/projects/tesseract-core/latest/blog/2026-10-25-gpu-native-interop/" target="_blank">Fast, GPU-native differentiable physics and beyond with Tesseract</a> (Tesseract blog)
 - <a href="https://docs.pasteurlabs.ai/projects/tesseract-core/latest/blog/2026-07-09-enzyme-lfortran-autodiff/" target="_blank">Differentiable Fortran with LFortran and Enzyme</a> (Tesseract blog)
+- [How we found the causes of rogue waves from data]({filename}/blog/rogue-waves.md)
 - [Supercharged high-resolution ocean simulation with JAX]({filename}/blog/veros-jax.md)
 - [Where'd all the time go]({filename}/blog/phase-transitions.md), on becoming a parent and a leader at the same time
 
