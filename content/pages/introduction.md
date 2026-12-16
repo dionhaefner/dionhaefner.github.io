@@ -4,7 +4,7 @@ Save_as:
 
 I'm Dion, a programming scientist and scientific programmer. I build systems that help humans understand and navigate the physical world, and I'm happiest where research, engineering, and craft meet.
 
-These days I lead R&D at <a href="https://pasteurlabs.ai" target="_blank">Pasteur Labs</a>, where my team and I work on making real-world simulation pipelines differentiable and learnable. Before that, I did a PhD in physical oceanography at the Niels Bohr Institute in Copenhagen, built the <a href="https://github.com/team-ocean/veros" target="_blank">Veros</a> ocean model, and used machine learning to discover a model of real-world rogue waves.
+These days I lead R&D at <a href="https://pasteurlabs.ai" target="_blank">Pasteur Labs</a>, where my team and I make real-world simulation pipelines differentiable and learnable, and work out when that actually pays off. Before that, I did a PhD in physical oceanography at the Niels Bohr Institute in Copenhagen, built the <a href="https://github.com/team-ocean/veros" target="_blank">Veros</a> ocean model, and used machine learning to discover a model of real-world rogue waves.
 
 If you want to learn more about me:
 
