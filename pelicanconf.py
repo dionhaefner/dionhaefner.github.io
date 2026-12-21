@@ -8,7 +8,7 @@ THEME = "maxwell"
 AUTHOR = "Dion Häfner"
 SITENAME = "Dion Häfner"
 SITEURL = ""
-SITESUBTITLE = "Science and software"
+SITESUBTITLE = "Science, software, simulation"
 
 PATH = "content"
 
