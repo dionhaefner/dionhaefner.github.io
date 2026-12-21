@@ -15,4 +15,4 @@ Open [localhost:8000](http://localhost:8000). To generate the production site in
 
 ## Publish
 
-Pull requests targeting `pelican` run the production build. Pushes to `pelican` also publish the build to GitHub Pages. To redeploy the current revision, run **Website** from the **Actions** tab with `pelican` selected.
+Pull requests targeting `main` run the production build. Pushes to `main` also publish the build to GitHub Pages. To redeploy the current revision, run **Website** from the **Actions** tab with `main` selected.
