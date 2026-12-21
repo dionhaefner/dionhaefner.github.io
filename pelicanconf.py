@@ -8,7 +8,7 @@ THEME = "maxwell"
 AUTHOR = "Dion Häfner"
 SITENAME = "dionhaefner.github.io"
 SITEURL = ""
-SITESUBTITLE = "Learnable, differentiable simulation"
+SITESUBTITLE = "Simulation is a pipeline, not a model"
 
 PATH = "content"
 
@@ -87,7 +87,7 @@ MAXWELL_SINGLEAUTHOR = True
 if MAXWELL_SINGLEAUTHOR:
     AUTHOR_SAVE_AS = ""
 
-MAXWELL_SITE_DESCRIPTION = "Dion Häfner is a physicist and research engineer working on making real-world simulation pipelines differentiable and learnable."
+MAXWELL_SITE_DESCRIPTION = "Dion Häfner works out when differentiable and learned simulation actually pays off, and builds the modular systems that make it pay."
 MAXWELL_COPYRIGHT = "&copy; Dion Häfner 2016&ndash;Inf"
 
 # Metadata
