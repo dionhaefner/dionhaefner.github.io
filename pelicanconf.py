@@ -6,7 +6,7 @@ from pelican_jupyter import markup as nb_markup
 THEME = "maxwell"
 
 AUTHOR = "Dion Häfner"
-SITENAME = "dionhaefner.github.io"
+SITENAME = "Dion Häfner"
 SITEURL = ""
 SITESUBTITLE = "Simulation is a pipeline, not a model"
 
