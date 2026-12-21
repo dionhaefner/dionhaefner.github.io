@@ -8,7 +8,7 @@ THEME = "maxwell"
 AUTHOR = "Dion Häfner"
 SITENAME = "Dion Häfner"
 SITEURL = ""
-SITESUBTITLE = "Simulation is a pipeline, not a model"
+SITESUBTITLE = "Science and software"
 
 PATH = "content"
 
@@ -87,7 +87,7 @@ MAXWELL_SINGLEAUTHOR = True
 if MAXWELL_SINGLEAUTHOR:
     AUTHOR_SAVE_AS = ""
 
-MAXWELL_SITE_DESCRIPTION = "Dion Häfner works out when differentiable and learned simulation actually pays off, and builds the modular systems that make it pay."
+MAXWELL_SITE_DESCRIPTION = "Dion Häfner is a physicist and R&D lead at Pasteur Labs, working on when differentiable and learned simulation pays off. Research, software, and writing."
 MAXWELL_COPYRIGHT = "&copy; Dion Häfner 2016&ndash;Inf"
 
 # Metadata
