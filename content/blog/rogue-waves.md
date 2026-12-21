@@ -1,5 +1,5 @@
 Title: How we found the causes of rogue waves from data
-Date: 2026-12-07
+Date: 2026-12-21
 Tags: Science, Machine Learning, Geophysics, Python
 Author: Dion
 related_posts: bayesian-histograms-for-rare-event-classification
