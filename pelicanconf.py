@@ -87,7 +87,7 @@ MAXWELL_SINGLEAUTHOR = True
 if MAXWELL_SINGLEAUTHOR:
     AUTHOR_SAVE_AS = ""
 
-MAXWELL_SITE_DESCRIPTION = "I am a a physicist and R&D lead at Pasteur Labs. I work on showing the world when differentiable and learned simulation pays off. This is my personal website where I post stuff sometimes."
+MAXWELL_SITE_DESCRIPTION = "I am a a physicist working as R&D lead @ Pasteur Labs. I work on showing the world when differentiable and learned simulation pays off. This is my personal website where I post stuff sometimes."
 MAXWELL_COPYRIGHT = "&copy; Dion Häfner 2016&ndash;Inf"
 
 # Metadata
