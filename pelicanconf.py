@@ -6,9 +6,9 @@ from pelican_jupyter import markup as nb_markup
 THEME = "maxwell"
 
 AUTHOR = "Dion Häfner"
-SITENAME = "dionhaefner.github.io"
+SITENAME = "Dion Häfner"
 SITEURL = ""
-SITESUBTITLE = ""
+SITESUBTITLE = "Science, software, simulation"
 
 PATH = "content"
 
@@ -87,7 +87,7 @@ MAXWELL_SINGLEAUTHOR = True
 if MAXWELL_SINGLEAUTHOR:
     AUTHOR_SAVE_AS = ""
 
-MAXWELL_SITE_DESCRIPTION = "Dion Häfner • About me • Blog"
+MAXWELL_SITE_DESCRIPTION = "I'm a physicist and R&D lead at Pasteur Labs, working out when differentiable and learned simulation pays off. This is where I post stuff sometimes."
 MAXWELL_COPYRIGHT = "&copy; Dion Häfner 2016&ndash;Inf"
 
 # Metadata
