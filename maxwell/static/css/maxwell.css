@@ -163,6 +163,16 @@ dd {
     line-height: 1.5;
 }
 
+#post-list strong {
+    font-weight: 600;
+}
+
+/* Marks posts published elsewhere */
+.post-source {
+    font-size: 85%;
+    opacity: 0.7;
+}
+
 hr {
     border: none;
     height: 1px;
@@ -353,10 +363,6 @@ img#index-logo {
 
 .paginator .fa {
     margin: 0 5px;
-}
-
-ul#tag-list {
-    font-size: 90%;
 }
 
 #content header {
