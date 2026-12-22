@@ -73,34 +73,64 @@ def differentiable_systems():
     canvas.save("differentiable-systems", contrast=40, gamma=1.4)
 
 
+def halvorsen_step(p, dt=0.004):
+    """One Runge-Kutta step of the Halvorsen system."""
+
+    def slope(p):
+        x, y, z = p.T
+        return np.stack([
+            -1.4 * x - 4 * y - 4 * z - y**2,
+            -1.4 * y - 4 * z - 4 * x - z**2,
+            -1.4 * z - 4 * x - 4 * y - x**2,
+        ], 1)
+
+    k1 = slope(p)
+    k2 = slope(p + dt / 2 * k1)
+    k3 = slope(p + dt / 2 * k2)
+    k4 = slope(p + dt * k3)
+    return p + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+
+
 def learned_simulators():
-    """A small neural network with sine activations, fed its own output over and over."""
-    rng = np.random.default_rng(0)
+    """A chaotic system (left), and a small neural network trained to imitate it (right)."""
+    rng = np.random.default_rng(2)
     canvas = Canvas()
-    # picked from random networks for its attractor
-    weights_in = np.array([[-0.259, 1.271, 0.942], [-1.518, -0.301, -1.696]])
-    bias = np.array([-2.082, 0.128, 0.343])
-    weights_out = np.array([[1.080, -1.319], [-0.374, 2.532], [-0.640, 0.242]])
 
-    x = rng.normal(scale=0.01, size=(60000, 2))
-    path = []
-    for i in range(190):
-        x = np.sin(x @ weights_in + bias) @ weights_out
-        if i >= 60:  # let all points settle on the attractor first
-            path.append(x)
-    # leave out the few points that end up stuck at a fixed point
-    moving = np.linalg.norm(path[-1] - path[-2], axis=1) > 1e-2
-    path = np.concatenate([x[moving] for x in path])
+    def rollout(step, n, steps, spinup):
+        p = -3 + rng.normal(size=(n, 3)) * 0.6
+        path = []
+        for i in range(steps + spinup):
+            p = step(p)
+            if i >= spinup:
+                path.append(p)
+        return np.array(path)
 
-    # align the long side of the attractor with the image, and fit it
-    path -= path.mean(0)
-    axes = np.linalg.svd(path[::60], full_matrices=False)[2]
-    path = path @ (axes * np.sign(axes[:, :1])).T  # the sign of the axes is arbitrary
-    low, high = path.min(0), path.max(0)
-    scale = min(W * 0.92 / (high - low)[0], H * 0.95 / (high - low)[1])
-    path = (path - (low + high) / 2) * scale
-    canvas.splat(W / 2 + path[:, 0], H / 2 + path[:, 1])
-    canvas.save("learned-simulators", contrast=30, gamma=1.2)
+    # one hidden layer of 40 neurons with random weights, output layer fitted by ridge regression
+    train = rollout(halvorsen_step, 150, 250, 2500).reshape(-1, 3)
+    mean, std = train.mean(0), train.std(0)
+    weights, bias = rng.normal(0, 0.5, (3, 40)), rng.uniform(-2, 2, 40)
+
+    def features(p):
+        p = (p - mean) / std
+        return np.concatenate([np.tanh(p @ weights + bias), p, np.ones((len(p), 1))], 1)
+
+    f = features(train)
+    fit = np.linalg.solve(f.T @ f + 0.01 * np.eye(f.shape[1]), f.T @ (halvorsen_step(train) - train))
+
+    paths = [rollout(step, 60, 2200, 4000) for step in (halvorsen_step, lambda p: p + features(p) @ fit)]
+
+    # look along the symmetry axis of the system, slightly rotated
+    c, s = np.cos(np.pi / 9), np.sin(np.pi / 9)
+    view = np.array([[c, -s], [s, c]]) @ (np.array([[1, -1, 0], [1, 1, -2]]) / np.sqrt([[2], [6]]))
+    paths = [path @ view.T for path in paths]
+    low, high = paths[0].min((0, 1)), paths[0].max((0, 1))
+    scale = H * 0.91 / (high - low)[1]
+    for path, center in zip(paths, (0.29, 0.71)):
+        path = (path - (low + high) / 2) * scale
+        for t in np.linspace(0, 1, 8, endpoint=False):  # fill the gaps between steps
+            q = (1 - t) * path[:-1] + t * path[1:]
+            canvas.splat(W * center + q[..., 0].ravel(), H / 2 + q[..., 1].ravel())
+    canvas.save("learned-simulators", contrast=25, gamma=1.25)
 
 
 def earth_system_models():
@@ -146,31 +176,27 @@ def earth_system_models():
 
 
 def equation_discovery():
-    """Rays of ocean waves, focused into branches by weak random currents."""
-    rng = np.random.default_rng(21)
+    """Noisy samples of an Euler spiral, with noise that fades out along the curve."""
+    rng = np.random.default_rng(3)
     canvas = Canvas()
-    nx, ny, strength, scale = 1024, 512, 0.03, 16
-    kx = 2 * np.pi * np.fft.rfftfreq(nx)[None, :]
-    ky = 2 * np.pi * np.fft.fftfreq(ny)[:, None]
-    field = np.fft.rfft2(rng.normal(size=(ny, nx))) * np.exp(-(kx**2 + ky**2) * scale**2 / 4)
-    field *= strength / np.fft.irfft2(field, (ny, nx)).std()
-    slope_x = np.fft.irfft2(1j * kx * field, (ny, nx))
-    slope_y = np.fft.irfft2(1j * ky * field, (ny, nx))
+    n = 2400
+    s = np.linspace(-3.4, 3.4, n)
+    step = s[1] - s[0]
+    x, y = np.cumsum(np.cos(np.pi / 2 * s**2)) * step, np.cumsum(np.sin(np.pi / 2 * s**2)) * step
+    x, y = x - (x[0] + x[-1]) / 2, y - (y[0] + y[-1]) / 2
+    x, y = (x + y) / np.sqrt(2), (y - x) / np.sqrt(2)  # put both ends of the spiral side by side
 
-    n = 60000
-    x, y = np.full(n, 30.0), ny / 2 + rng.normal(size=n) * 45
-    u, v = np.ones(n), np.zeros(n)
-    for _ in range(1950):
-        ix, iy = x.astype(int) % nx, y.astype(int) % ny
-        u -= 0.5 * slope_x[iy, ix]
-        v -= 0.5 * slope_y[iy, ix]
-        x += 0.5 * u
-        y += 0.5 * v
-        px, py = (x - 20) * W / 960, (y - ny / 2) * W / 960
-        # fade out towards the edges of the image
-        fade = ((np.maximum(560 - x, 0) / 440) ** 8 + (np.maximum(x - 560, 0) / 280) ** 4 + (py / 195) ** 8)
-        canvas.splat(px, H / 2 + py, np.exp(-fade))
-    canvas.save("equation-discovery", contrast=14, gamma=1.4)
+    noise_level = 0.09 * np.linspace(1, 0, n) ** 1.5
+    kernel = np.exp(-0.5 * (np.arange(-180, 181) / 45) ** 2)
+    kernel /= np.sqrt((kernel**2).sum())
+    for _ in range(260):
+        dx, dy = (np.convolve(rng.normal(size=n + 360), kernel, mode="valid") for _ in range(2))
+        px = W / 2 + (x + noise_level * dx) * 450
+        py = H / 2 - (y + noise_level * dy) * 450
+        length = np.hypot(np.diff(px), np.diff(py))
+        for t in (0, 0.25, 0.5, 0.75):  # fill the gaps between points
+            canvas.splat((1 - t) * px[:-1] + t * px[1:], (1 - t) * py[:-1] + t * py[1:], length)
+    canvas.save("equation-discovery", contrast=40, gamma=1.3)
 
 
 if __name__ == "__main__":

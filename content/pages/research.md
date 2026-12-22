@@ -22,7 +22,7 @@ Once the gradients exist, the interesting question is when they are worth having
 
 ## Learned simulators
 
-<div class="illustration" role="img" aria-label="A folded, veil-like attractor traced out by a small neural network that is fed its own output" style="--image: url(/images/research/learned-simulators.webp)"></div>
+<div class="illustration" role="img" aria-label="The looping paths of a chaotic system, next to a nearly identical copy produced by a small neural network" style="--image: url(/images/research/learned-simulators.webp)"></div>
 
 A neural surrogate can be far cheaper to run than the solver it replaces, but it only earns back its training cost if it gets used many times. My bet is that surrogates generalize when they learn physics rather than a particular problem setup, which makes them reusable across problems. So far, we have built surrogates of ice-age climate simulations that reproduce how the Atlantic overturning circulation collapses and recovers, and of the meshing and simulation steps in shape optimization.
 
@@ -45,7 +45,7 @@ I built <a href="https://github.com/team-ocean/veros" target="_blank">Veros</a>,
 
 ## Equation discovery
 
-<div class="illustration" role="img" aria-label="Ocean wave rays that random currents focus into bright, branching paths" style="--image: url(/images/research/equation-discovery.webp)"></div>
+<div class="illustration" role="img" aria-label="A tangle of noisy lines that unwinds into a single clean spiral" style="--image: url(/images/research/equation-discovery.webp)"></div>
 
 Some problems have plenty of data but no settled theory, and machine learning can help find the missing equation. For my PhD, I set out to find what causes rogue waves in the real ocean. Starting from a causal graph of the candidate mechanisms, we trained neural networks on 1.4 billion waves measured by buoys, picked the model that best balanced accuracy with consistency across physical regimes, and distilled it into a short equation with symbolic regression. The equation predicts rogue waves at unseen buoy stations better than existing wave theory in almost every regime we tested, and its leading term rediscovers a classic result from linear wave theory.
 
