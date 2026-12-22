@@ -6,9 +6,9 @@ from pelican_jupyter import markup as nb_markup
 THEME = "maxwell"
 
 AUTHOR = "Dion Häfner"
-SITENAME = "dionhaefner.github.io"
+SITENAME = "Dion Häfner"
 SITEURL = ""
-SITESUBTITLE = ""
+SITESUBTITLE = "Science, software, simulation"
 
 PATH = "content"
 
@@ -87,7 +87,7 @@ MAXWELL_SINGLEAUTHOR = True
 if MAXWELL_SINGLEAUTHOR:
     AUTHOR_SAVE_AS = ""
 
-MAXWELL_SITE_DESCRIPTION = "Dion Häfner • About me • Blog"
+MAXWELL_SITE_DESCRIPTION = "I'm a physicist and R&D lead at Pasteur Labs, working out when differentiable and learned simulation pays off. This is where I post stuff sometimes."
 MAXWELL_COPYRIGHT = "&copy; Dion Häfner 2016&ndash;Inf"
 
 # Metadata
@@ -100,6 +100,29 @@ EXTRA_PATH_METADATA = {
     "extra/robots.txt": {"path": "robots.txt"},
     "extra/README": {"path": "README.md"}
 }
+
+# Posts published elsewhere, listed alongside the blog
+EXTERNAL_ARTICLES = [
+    {
+        "date": "2026-10-25",
+        "title": "Fast, GPU-native differentiable physics and beyond with Tesseract",
+        "url": "https://docs.pasteurlabs.ai/projects/tesseract-core/latest/blog/2026-10-25-gpu-native-interop/",
+        "source": "Tesseract blog",
+        "featured": True,
+    },
+    {
+        "date": "2026-07-09",
+        "title": "Differentiable Fortran with LFortran and Enzyme",
+        "url": "https://docs.pasteurlabs.ai/projects/tesseract-core/latest/blog/2026-07-09-enzyme-lfortran-autodiff/",
+        "source": "Tesseract blog",
+    },
+    {
+        "date": "2025-06-30",
+        "title": "New demo: Pipeline-level autodiff with Tesseracts",
+        "url": "https://docs.pasteurlabs.ai/projects/tesseract-core/latest/blog/2025-06-30-pipeline-autodiff/",
+        "source": "Tesseract blog",
+    },
+]
 
 # Comments
 MAXWELL_UTTERANCES_REPO = "dionhaefner/blog-comments"

@@ -2,6 +2,7 @@ Title: Supercharged high-resolution ocean simulation with JAX
 Date: 2021-12-3
 Tags: Science, Computing, Python
 Author: Dion
+Featured: true
 related_posts: higher-level-geophysical-modelling
 
 Our Python ocean model [Veros](https://github.com/team-ocean/veros) (which I maintain) now fully supports [JAX](https://github.com/google/jax) as its computational backend. As a result, Veros has much better performance than before on both CPU and GPU, while all model code is still written in Python.
