@@ -394,3 +394,19 @@ footer.postmatter #download-source {
     margin-top: 15px;
     font-size: 90%;
 }
+
+/* Blog list: posts published elsewhere, and recommended starting points */
+.post-source {
+    font-size: 80%;
+    opacity: 0.6;
+    white-space: nowrap;
+}
+
+.post-featured {
+    color: #df2043;
+    margin-left: 0.3em;
+}
+
+.dark-theme .post-featured {
+    color: #207fdf;
+}
