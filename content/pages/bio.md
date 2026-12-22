@@ -9,7 +9,7 @@ Dion Häfner leads R&D at Pasteur Labs, where he works out when differentiable a
 
 ## Long
 
-Dion Häfner leads R&D at Pasteur Labs, where he works out when differentiable and learned simulators beat established methods. His best-known work includes Tesseract, an open-source framework that makes pipelines of heterogeneous scientific software differentiable end to end, and Veros, a GPU-accelerated, differentiable ocean model written in Python, not to mention dozens of other open-source projects. Dion holds a PhD in physical oceanography from the University of Copenhagen, where he still collaborates on differentiable ocean and climate models.
+Dion Häfner leads R&D on differentiable and learned simulators at Pasteur Labs, where he works out when they beat established methods. His best-known work includes Tesseract, an open-source framework that makes pipelines of heterogeneous scientific software differentiable end to end, and Veros, a GPU-accelerated, differentiable ocean model written in Python, along with many smaller open-source projects. Dion holds a PhD in physical oceanography from the University of Copenhagen, where he used machine learning to study what causes rogue waves, and where he still collaborates on differentiable ocean and climate models.
 
 ## Photo
 
