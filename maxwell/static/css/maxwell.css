@@ -341,9 +341,8 @@ footer.body {
 }
 
 img#index-logo {
-    margin: 1em;
-    max-height: 256px;
-    max-width: 30%;
+    margin: 0 0 0.5em 1.5em;
+    width: min(10em, 27%);
     float: right;
 }
 
