@@ -1,7 +1,8 @@
 Title: How we found the causes of rogue waves from data
-Date: 2026-12-21
+Date: 2023-11-20
 Tags: Science, Machine Learning, Geophysics, Python
 Author: Dion
+Featured: true
 related_posts: bayesian-histograms-for-rare-event-classification
 
 <figure>
@@ -10,7 +11,7 @@ related_posts: bayesian-histograms-for-rare-event-classification
     <figcaption>Recreation of Hokusai's "Great wave off Kanagawa" in a wave tank. From <a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/laboratory-recreation-of-the-draupner-wave-and-the-role-of-breaking-in-crossing-seas/65EA3294DAFD97A50C8046140B45F759">McAllister et al., 2018</a>.</figcaption>
 </figure>
 
-*This post summarizes three peer-reviewed papers from my PhD: [FOWD: A Free Ocean Wave Dataset for Data Mining and Machine Learning](https://doi.org/10.1175/JTECH-D-20-0185.1), [Real-world rogue wave probabilities](https://doi.org/10.1038/s41598-021-89359-1), and [Machine-guided discovery of a real-world rogue wave model](https://doi.org/10.1073/pnas.2306275120). I started writing it in 2021 and only finished it after the last paper was out, so it now covers the whole arc.*
+*This post summarizes three peer-reviewed papers from my PhD: [FOWD: A Free Ocean Wave Dataset for Data Mining and Machine Learning](https://doi.org/10.1175/JTECH-D-20-0185.1), [Real-world rogue wave probabilities](https://doi.org/10.1038/s41598-021-89359-1), and [Machine-guided discovery of a real-world rogue wave model](https://doi.org/10.1073/pnas.2306275120).*
 
 ## Rogue waves
 

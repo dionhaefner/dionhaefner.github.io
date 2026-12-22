@@ -1,34 +1,65 @@
 Title: Research
 
-I work out when differentiable and learned simulation actually pays off, and build the modular systems that make it pay. I test this in two domains: engineering design at Pasteur Labs, and ocean and climate modeling with collaborators at the Niels Bohr Institute. Most of what I do falls into three threads. For a complete list of publications, see <a href="https://scholar.google.com/citations?user=8jzVkXEAAAAJ" target="_blank">Google Scholar</a> or my [CV](https://github.com/dionhaefner/cv/blob/main/generated/cv.pdf?raw=true).
+Machine learning is changing how we simulate the physical world. Solvers are becoming differentiable, neural networks stand in for expensive models, and some equations can now be learned straight from data. I want to know when any of this beats the methods scientists and engineers already rely on, and I build the software it takes to find out.
 
-## Differentiable pipelines
+These are the threads I'm working on, roughly from most to least active. For a full list of publications, see <a href="https://scholar.google.com/citations?user=8jzVkXEAAAAJ" target="_blank">Google Scholar</a> or my [academic CV](https://github.com/dionhaefner/cv/blob/main/generated/cv-academic.pdf?raw=true).
 
-Real-world simulation is a pipeline, not a model. A typical engineering workflow chains CAD, meshing, one or more solvers, and post-processing, often across programming languages and hardware. I created <a href="https://github.com/pasteurlabs/tesseract-core" target="_blank">Tesseract</a>, an open-source ecosystem that packages heterogeneous scientific software into components that expose their derivatives, so that entire pipelines become differentiable end to end. Getting the gradients is the easier half of the problem, though. Whether they pay off depends on how the problem is posed, whether the gradients can be trusted where an optimizer takes them, and how the result holds up in the engineer's own tools.
+## Differentiable systems
 
-- A. Rehmann, H. Zimmermann, D. Häfner. *Mosaic: A benchmark suite for differentiable physics solvers.* NeurIPS Evaluations & Datasets Track, 2026. Compares 14 solvers across heat transfer, structural mechanics, and fluid dynamics, and finds that memory, numerical stability, and setup compatibility matter more in practice than gradient accuracy. [arXiv](https://doi.org/10.48550/arXiv.2606.27895) / <a href="https://github.com/pasteurlabs/mosaic" target="_blank">code</a>
+<figure>
+    <img src="{static}/images/research/mosaic-topology-optimization.jpg" alt="The same topology optimization result from five differentiable solvers, with wall times between 31 seconds and 26 minutes">
+    <figcaption>One topology optimization problem, five differentiable finite-element solvers: nearly identical designs, wall times between 31 seconds and 26 minutes. From <a href="https://github.com/pasteurlabs/mosaic" target="_blank">Mosaic</a>.</figcaption>
+</figure>
+
+Real engineering workflows chain CAD, meshing, one or more solvers, and post-processing, usually written in different languages and run on different hardware. We call such a chain a differentiable system once gradients can flow through all of it. I created <a href="https://github.com/pasteurlabs/tesseract-core" target="_blank">Tesseract</a> to make that practical. It wraps each tool as a component that exposes its derivatives, no matter how they are computed.
+
+Once the gradients exist, the interesting question is when they are worth having. In Mosaic, our benchmark of 14 differentiable solvers, every solver that produced gradients reached about the same optimum on our tasks. What set them apart was memory use, numerical stability, and how hard they were to set up.
+
+**Selected work**
+
+- A. Rehmann, H. Zimmermann, D. Häfner. *Mosaic: A benchmark suite for differentiable physics solvers.* NeurIPS Evaluations & Datasets Track, 2026. [arXiv](https://doi.org/10.48550/arXiv.2606.27895) / <a href="https://github.com/pasteurlabs/mosaic" target="_blank">code</a>
 - A. Rehmann, D. Häfner, et al. *Pipeline-level differentiable programming for the real world.* Proceedings of the 24th Python in Science Conference (SciPy), 2025. [doi](https://doi.org/10.25080/kvfm5762)
 - D. Häfner, A. Lavin. *Tesseract Core: Universal, autodiff-native software components for Simulation Intelligence.* Journal of Open Source Software, 2025. [doi](https://doi.org/10.21105/joss.08385)
 - On the Tesseract blog: <a href="https://docs.pasteurlabs.ai/projects/tesseract-core/latest/blog/2025-11-28-rocket-fin-optimization/" target="_blank">optimizing rocket fins across CAD, mesher, and FEA with end-to-end gradients</a> and <a href="https://docs.pasteurlabs.ai/projects/tesseract-core/latest/blog/2026-07-09-enzyme-lfortran-autodiff/" target="_blank">differentiable Fortran with LFortran and Enzyme</a>
 
-## Data-driven simulation
+## Learned simulators
 
-Many physical systems are too expensive to simulate at the resolution we need, or too poorly understood to simulate from first principles. I work on models that learn from simulations and observations while respecting what we know about the underlying physics, from neural surrogates that replace expensive solvers inside optimization loops to empirical models learned directly from measurements. I think surrogates pay off when they learn physics rather than a single problem setup, so that one model can be reused across many problems.
+A neural surrogate can be far cheaper to run than the solver it replaces, but it only earns back its training cost if it gets used many times. My bet is that surrogates generalize when they learn physics rather than a particular problem setup, which makes them reusable across problems. Recent work includes a surrogate of ice-age climate simulations that reproduces how the Atlantic overturning circulation collapses and recovers, and a surrogate-based pipeline for shape optimization.
 
+**Selected work**
+
+- Q. Wu, D. Häfner, R. Nuterman, G. Vettoretti, M. Jochum. *Data-driven insights into the deterministic and stochastic dynamics of Atlantic Meridional Overturning Circulation transitions.* Geophysical Research Letters, 2026. [doi](https://doi.org/10.1029/2026GL124004)
 - A. Rehmann, et al. *Surrogate-based differentiable pipeline for shape optimization.* Preprint, 2025. [arXiv](https://doi.org/10.48550/arXiv.2511.10761)
-- D. Häfner, J. Gemmrich, M. Jochum. *Machine-guided discovery of a real-world rogue wave model.* PNAS, 2023. An equation for rogue wave risk, learned from billions of measured waves, that predicts rogue waves at unseen buoy stations better than existing wave theory. [doi](https://doi.org/10.1073/pnas.2306275120) / [blog post]({filename}/blog/rogue-waves.md)
-- D. Häfner, J. Gemmrich, M. Jochum. *Real-world rogue wave probabilities.* Scientific Reports, 2021. [doi](https://doi.org/10.1038/s41598-021-89359-1)
-- D. Häfner, J. Gemmrich, M. Jochum. *FOWD: A Free Ocean Wave Dataset for data mining and machine learning.* Journal of Atmospheric and Oceanic Technology, 2021. [doi](https://doi.org/10.1175/JTECH-D-20-0185.1)
 
 ## Differentiable Earth system models
 
-Earth system models are starting to become differentiable, but what we can actually do with their gradients (in the presence of chaos, non-smooth parameterizations, and limited observations) is still largely unexplored. My work here builds on <a href="https://github.com/team-ocean/veros" target="_blank">Veros</a>, a global ocean model in pure Python that I created and that uses JAX to run on CPU and GPU clusters, and on <a href="https://github.com/mpi4jax/mpi4jax" target="_blank">mpi4jax</a>, which I co-created to let JAX programs communicate across many machines without leaving compiled code.
+<figure>
+    <img src="{static}/images/veros-jax/01deg-surface-speed.png" alt="Global map of ocean surface current speed from a high-resolution Veros simulation">
+    <figcaption>Surface currents in a 0.1° global ocean simulation with Veros, run on 16 GPUs.</figcaption>
+</figure>
 
-- Q. Wu, D. Häfner, R. Nuterman, G. Vettoretti, M. Jochum. *Data-driven insights into the deterministic and stochastic dynamics of Atlantic Meridional Overturning Circulation transitions.* Geophysical Research Letters, 2026. A neural surrogate, trained on 32,000 years of climate simulations, that reproduces how the Atlantic overturning circulation collapses and recovers. [doi](https://doi.org/10.1029/2026GL124004)
-- D. Häfner, R. Nuterman, M. Jochum. *Fast, cheap, and turbulent: Global ocean modeling with GPU acceleration in Python.* Journal of Advances in Modeling Earth Systems, 2021. A high-resolution (0.1°) global ocean simulation on 16 GPUs, faster than 2,000 CPUs running a Fortran model. [doi](https://doi.org/10.1029/2021MS002717) / [blog post]({filename}/blog/veros-jax.md)
+I built <a href="https://github.com/team-ocean/veros" target="_blank">Veros</a>, a global ocean model written in Python that runs on GPUs through JAX, and co-created <a href="https://github.com/mpi4jax/mpi4jax" target="_blank">mpi4jax</a> to scale it across many machines. Differentiable climate models are now within reach, but using their gradients for something meaningful runs into chaotic dynamics, non-smooth parameterizations, and sparse observations. Those are the problems I'm working on with collaborators at the Niels Bohr Institute.
+
+**Selected work**
+
+- D. Häfner, R. Nuterman, M. Jochum. *Fast, cheap, and turbulent: Global ocean modeling with GPU acceleration in Python.* Journal of Advances in Modeling Earth Systems, 2021. [doi](https://doi.org/10.1029/2021MS002717) / [blog post]({filename}/blog/veros-jax.md)
 - D. Häfner, F. Vicentini. *mpi4jax: Zero-copy MPI communication of JAX arrays.* Journal of Open Source Software, 2021. [doi](https://doi.org/10.21105/joss.03419) / [blog post]({filename}/blog/mpi4jax-claude.md)
 - D. Häfner, et al. *Veros v0.1: A fast and versatile ocean simulator in pure Python.* Geoscientific Model Development, 2018. [doi](https://doi.org/10.5194/gmd-11-3299-2018)
-- On the Tesseract blog: <a href="https://docs.pasteurlabs.ai/projects/tesseract-core/latest/blog/2026-10-25-gpu-native-interop/" target="_blank">fast, GPU-native differentiable physics and beyond with Tesseract</a>
+
+## Equation discovery
+
+<figure>
+    <img src="{static}/images/research/rogue-wave-discovery.png" alt="Workflow from buoy data through causal analysis, neural networks, and symbolic regression to an equation for rogue wave risk">
+    <figcaption>From buoy data to an equation for rogue wave risk. From Häfner et al., <a href="https://doi.org/10.1073/pnas.2306275120" target="_blank">PNAS (2023)</a>.</figcaption>
+</figure>
+
+For my PhD, I set out to find what causes rogue waves in the real ocean, using four billion waves measured by buoys. We started from a causal graph of the candidate mechanisms, trained neural networks on the parameters it allowed, picked the model that behaved most consistently across physical regimes, and distilled it into a short equation with symbolic regression. The equation predicts rogue waves at unseen buoy stations better than existing wave theory in almost every regime we tested, and its leading term rediscovers a classic result from linear wave theory.
+
+**Selected work**
+
+- D. Häfner, J. Gemmrich, M. Jochum. *Machine-guided discovery of a real-world rogue wave model.* PNAS, 2023. [doi](https://doi.org/10.1073/pnas.2306275120) / [blog post]({filename}/blog/rogue-waves.md)
+- D. Häfner, J. Gemmrich, M. Jochum. *Real-world rogue wave probabilities.* Scientific Reports, 2021. [doi](https://doi.org/10.1038/s41598-021-89359-1)
+- D. Häfner, J. Gemmrich, M. Jochum. *FOWD: A Free Ocean Wave Dataset for data mining and machine learning.* Journal of Atmospheric and Oceanic Technology, 2021. [doi](https://doi.org/10.1175/JTECH-D-20-0185.1)
 
 ## Talks, teaching, and service
 
