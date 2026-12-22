@@ -56,18 +56,9 @@
 
 <section id="content">
 <a id="blog"></a>
-<h2>Latest articles</h2>
+<h2>Writing</h2>
 
+{% set external_articles = EXTERNAL_ARTICLES %}
 {% include 'articles.html' %}
 </section>
-
-<section id="categories">
-<h3>Tags</h3>
-
-<ul id="tag-list">
-{% for tag, articles in tags|sort %}
-    <li><a href="{{ SITEURL }}/{{ tag.url }}">{{ tag.name.title() }}</a> ({{ articles|count }})</li>
-{% endfor %}
-</ul>
-</section><!-- /#categories -->
 {% endblock content %}
