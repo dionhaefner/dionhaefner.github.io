@@ -418,6 +418,16 @@ figure.illustration div {
     background: var(--link);
     -webkit-mask: var(--image) center / contain no-repeat;
     mask: var(--image) center / contain no-repeat;
+    /* keep the images when printing and in high contrast mode */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    forced-color-adjust: none;
+}
+
+@media (forced-colors: active) {
+    figure.illustration div {
+        background: CanvasText;
+    }
 }
 
 figure.illustration figcaption {

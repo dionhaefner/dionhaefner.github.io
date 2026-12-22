@@ -1,5 +1,6 @@
 # Build output
 /output/
+/cache/
 
 # Local environment
 .venv/
@@ -11,4 +12,7 @@ __pycache__/
 # Editors and OS
 .ipynb_checkpoints/
 *~
+.claude/
+.idea/
+.vscode/
 .DS_Store
