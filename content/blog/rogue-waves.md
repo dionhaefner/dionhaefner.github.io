@@ -6,8 +6,8 @@ Featured: true
 related_posts: bayesian-histograms-for-rare-event-classification
 
 <figure>
-    <img src="{static}/images/rogue-waves/hokusai.jpg" style="max-width: 250px; margin: 0;">
-    <img src="{static}/images/rogue-waves/rogue.jpg" style="max-width: 250px; margin: 0;">
+    <img src="{static}/images/rogue-waves/hokusai.jpg" style="max-width: min(250px, 100%); margin: 0;">
+    <img src="{static}/images/rogue-waves/rogue.jpg" style="max-width: min(250px, 100%); margin: 0;">
     <figcaption>Recreation of Hokusai's "Great wave off Kanagawa" in a wave tank. From <a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/laboratory-recreation-of-the-draupner-wave-and-the-role-of-breaking-in-crossing-seas/65EA3294DAFD97A50C8046140B45F759">McAllister et al., 2018</a>.</figcaption>
 </figure>
 
@@ -52,14 +52,14 @@ Extreme events like rogue waves are *big data* and *little data* problems at the
 First up, we need data. Lots of it.
 
 <figure>
-    <img src="{static}/images/rogue-waves/cdip.png" style="max-width: 400px;">
+    <img src="{static}/images/rogue-waves/cdip.png" style="max-width: min(400px, 100%);">
     <figcaption>Locations of the 150+ CDIP measurement stations. Screenshot from <a href="https://cdip.ucsd.edu/m/deployment/station_view/">the CDIP station view</a>.</figcaption>
 </figure>
 
 We decided to scrape the entire [CDIP buoy database](https://cdip.ucsd.edu), which contains data from over 150 locations across the US and its overseas territories. This is hundreds of gigabytes of data, with over 700 years of time series sampled every 0.78 seconds. It is based on the up and down motion of the buoys on the waves, and looks something like this:
 
 <figure>
-    <img src="{static}/images/rogue-waves/timeseries.png" style="max-width: 250px;">
+    <img src="{static}/images/rogue-waves/timeseries.png" style="max-width: min(250px, 100%);">
     <figcaption>An example timeseries. Shaded region indicates significant wave height.</figcaption>
 </figure>
 
@@ -115,7 +115,7 @@ Finding these regions in 12 dimensions is hard. In high-dimensional settings, hi
 Instead, we let a random forest partition the feature space for us. The basic idea is something like this:
 
 <figure style="max-width: 100%;">
-    <img src="{static}/images/rogue-waves/clustering.png" style="max-width: 400px;">
+    <img src="{static}/images/rogue-waves/clustering.png" style="max-width: min(400px, 100%);">
     <figcaption>From raw data to regions of similar rogue wave risk, shown for 2 of the 12 dimensions.</figcaption>
 </figure>
 
@@ -133,7 +133,7 @@ So, did we find the white whale? Not really. The riskiest clusters have a rogue 
 We now have good evidence that crest-trough correlation is a very important predictive parameter for rogue waves. But that doesn't really tell us anything about the *causes* of rogue waves yet. How are we supposed to know whether a high crest-trough correlation is a direct cause of rogue waves, or whether we are looking at confounding? In fact, many of the parameters are correlated to each other:
 
 <figure>
-    <img src="{static}/images/rogue-waves/correlation-matrix.png" style="max-width: 400px;">
+    <img src="{static}/images/rogue-waves/correlation-matrix.png" style="max-width: min(400px, 100%);">
     <figcaption>Correlation matrix of sea state parameters</figcaption>
 </figure>
 
