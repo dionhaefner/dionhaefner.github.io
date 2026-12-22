@@ -42,7 +42,7 @@ Specifically, I wanted to **build a bot that could learn to play Yahtzee close t
 # The Making of Yahtzotron
 
 <figure>
-    <img src="{static}/images/yahtzotron/sass.png" style="width: 100%; max-width: 400px;">
+    <img src="{static}/images/yahtzotron/sass.png" style="width: 100%; max-width: min(400px, 100%);">
     <figcaption>The nerve on this guy.</figcaption>
 </figure>
 
@@ -108,7 +108,7 @@ I was intrigued to try [genetic optimization](https://en.wikipedia.org/wiki/Gene
 6. Repeat for as long as necessary.
 
 <figure>
-<img src="{static}/images/yahtzotron/genetic.svg" style="width: 100%; max-width: 350px;">
+<img src="{static}/images/yahtzotron/genetic.svg" style="width: 100%; max-width: min(350px, 100%);">
 <figcaption>Genetic optimization in a nutshell.</figcaption>
 </figure>
 
