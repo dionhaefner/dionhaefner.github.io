@@ -1,6 +1,7 @@
 Title: Bio
+Status: hidden
 
-For talks and events, feel free to use either of these bios.
+For talks and events, feel free to use either of these bios and the photo below. If you're here to learn more about me, the [homepage]({index}), my [CV](https://github.com/dionhaefner/cv/blob/main/generated/cv.pdf?raw=true), and my [academic CV](https://github.com/dionhaefner/cv/blob/main/generated/cv-academic.pdf?raw=true) are better places to start.
 
 ## Short
 
