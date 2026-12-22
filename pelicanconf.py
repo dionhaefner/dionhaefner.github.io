@@ -28,9 +28,6 @@ FORMATTED_FIELDS = ["summary", "_summary"]
 ARTICLE_URL = "{date:%Y}/{date:%m}/{slug}/"
 ARTICLE_SAVE_AS = "{date:%Y}/{date:%m}/{slug}/index.html"
 
-DISPLAY_CATEGORIES_ON_MENU = False
-DISPLAY_PAGES_ON_MENU = True
-
 DEFAULT_PAGINATION = 20
 
 # Remove unused templates

@@ -1,12 +1,18 @@
-/*/
-!/.github/
-!/content/
-!/maxwell/
-!/plugins/
+# Build output
+/output/
+/cache/
 
-*~
-*.pyc
+# Local environment
+.venv/
 __pycache__/
-.ipynb-checkpoints/
+*.pyc
 *.pid
+.playwright-mcp/
+
+# Editors and OS
+.ipynb_checkpoints/
+*~
+.claude/
+.idea/
+.vscode/
 .DS_Store

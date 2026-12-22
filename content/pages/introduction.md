@@ -6,6 +6,7 @@ I'm Dion, a scientific programmer, programming scientist, open source developer,
 
 If you want to learn more about me:
 
+- Read about my [research]({filename}/pages/research.md) <span class="fa fa-flask"></span>
 - Have a look at my code projects on <a href="https://github.com/dionhaefner" target="_blank">GitHub</a> <span class="fa fa-github"></span>
 - Reach out via <a href="mailto:mail@dionhaefner.de">email</a> <span class="fa fa-envelope"></span>, <a href="https://x.com/dionhaefner" target="_blank">X</a> <span class="fa fa-twitter"></span>, or <a href="https://linkedin.com/in/dionhaefner" target="_blank">LinkedIn</a> <span class="fa fa-linkedin"></span>
 - Check out my [CV](https://github.com/dionhaefner/cv/blob/main/generated/cv.pdf?raw=true), [academic CV](https://github.com/dionhaefner/cv/blob/main/generated/cv-academic.pdf?raw=true), or [résumé](https://github.com/dionhaefner/cv/blob/main/generated/resume.pdf?raw=true) <span class="fa fa-file"></span>
