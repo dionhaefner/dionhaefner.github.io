@@ -2,7 +2,7 @@ Title: Hey!
 Status: hidden
 Save_as:
 
-I'm Dion, a programming scientist and scientific programmer. I build simulation tools that help us understand the physical world, and I'm driven by the desire to see them solve real-world problems. At <a href="https://pasteurlabs.ai" target="_blank">Pasteur Labs</a>, I lead R&D on differentiable and learned simulators. Before that, I was a physical oceanographer at Niels Bohr Institute, and I still work on improving ocean and climate models.
+I'm Dion, a programming scientist and scientific programmer. I build simulation tools that help us understand the physical world, and I'm driven by the desire to see them solve real-world problems. At <a href="https://pasteurlabs.ai" target="_blank">Pasteur Labs</a>, I lead R&D on differentiable and learned simulators. Before that, I was a physical oceanographer at the Niels Bohr Institute, and I still work on improving ocean and climate models.
 
 If you want to learn more about me:
 
