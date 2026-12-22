@@ -418,3 +418,11 @@ footer.postmatter #download-source {
     margin-top: 15px;
     font-size: 90%;
 }
+
+/* Pencil-style illustrations on the research page */
+img.illustration {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    margin: 1em auto 1.5em;
+}
