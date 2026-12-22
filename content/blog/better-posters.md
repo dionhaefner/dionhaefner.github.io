@@ -7,13 +7,13 @@ related_posts: creating-a-science-conference-poster-with-inkscape
 
 <figure>
     <a href="{static}/images/better-posters/egu-rogue-poster-large.png">
-        <img src="{static}/images/better-posters/egu-rogue-poster-thumb.png" style="max-width: 200px;">
+        <img src="{static}/images/better-posters/egu-rogue-poster-thumb.png" style="max-width: min(200px, 100%);">
     </a>
     <a href="{static}/images/better-posters/veros-poster-large.png">
-        <img src="{static}/images/better-posters/veros-poster-thumb.png" style="max-width: 200px;">
+        <img src="{static}/images/better-posters/veros-poster-thumb.png" style="max-width: min(200px, 100%);">
     </a>
     <a href="{static}/images/better-posters/wise-poster-large.png">
-        <img src="{static}/images/better-posters/wise-poster-thumb.png" style="max-width: 200px;">
+        <img src="{static}/images/better-posters/wise-poster-thumb.png" style="max-width: min(200px, 100%);">
     </a>
     <figcaption>My recent posters that I describe in this blog post. (click for higher resolution)</figcaption>
 </figure>
@@ -23,7 +23,7 @@ related_posts: creating-a-science-conference-poster-with-inkscape
 By far the most popular post on this blog is this one: [Creating a Science Conference Poster with Inkscape]({filename}/blog/poster.md). I have had mixed feelings about this for a while, because by now I think that the poster is *not very good*:
 
 <figure id="old-poster">
-    <img src="{static}/images/poster-lowres.png" style="max-width: 350px;">
+    <img src="{static}/images/poster-lowres.png" style="max-width: min(350px, 100%);">
     <figcaption>Yikes. So much text!</figcaption>
 </figure>
 
@@ -50,7 +50,7 @@ I think the poster above does well in some of these points -- it certainly catch
 It also comes with this template:
 
 <figure>
-    <img src="{static}/images/better-posters/betterposter.jpg" style="max-width: 350px;">
+    <img src="{static}/images/better-posters/betterposter.jpg" style="max-width: min(350px, 100%);">
     <figcaption>A prototypical #betterposter</figcaption>
 </figure>
 
