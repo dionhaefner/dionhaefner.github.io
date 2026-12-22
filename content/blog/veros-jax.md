@@ -79,7 +79,7 @@ Because of this, even relatively low-resolution models like 3×3° (with about 6
 The basic idea to execute the model in parallel is a simple *domain decomposition*. Every process takes ownership of a chunk of the total domain, and iterates it forward in time. Of course, neighboring processes need to exchange information from time to time, e.g. by sending messages through [MPI (Message Passing Interface)](https://en.wikipedia.org/wiki/Message_Passing_Interface). Luckily, we can re-use our overlap cells for this! So by filling the ghost cells of each chunk with the current solution from the process neighbor we can ensure that the final solution is identical to that of the sequential model. This process is also called *halo exchange*.
 
 <figure>
-    <img src="{static}/images/veros-jax/halo-exchange.png" style="max-width: 250px;">
+    <img src="{static}/images/veros-jax/halo-exchange.png" style="max-width: min(250px, 100%);">
     <figcaption>Distributed modelling via halo exchange. Each process (P1-P9) owns a chunk of the total domain and exchanges information with its neighbors. Received information is written into the chunk's overlap cells.</figcaption>
 </figure>
 
@@ -182,7 +182,7 @@ Because the whole model is written in Python, getting started with Veros is pret
 Leaving this setup running on a high-end GPU for about 24 hours finally leads to output like this, which shows us all the major ocean circulations:
 
 <figure>
-    <img src="{static}/images/veros-jax/1deg.png" style="max-width: 400px">
+    <img src="{static}/images/veros-jax/1deg.png" style="max-width: min(400px, 100%)">
     <figcaption>Output of the global 1x1° setup. Barotropic streamfunction after 10 model years. The ocean circulation runs along the plotted streamlines.</figcaption>
 </figure>
 

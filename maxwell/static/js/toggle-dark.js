@@ -1,42 +1,33 @@
 // mostly from https://css-tricks.com/a-complete-guide-to-dark-mode-on-the-web
 
-window.addEventListener('DOMContentLoaded', function() {
-    // Select the button
-    const btn = document.querySelector(".btn-toggle");
-    // Check for dark theme preference at the OS level
+(function() {
+    const root = document.documentElement;
+
+    // This script is loaded in <head>, so the theme is applied before the first paint
     const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
-
-    // Get the user's theme preference from local storage, if it's available
     const storedTheme = localStorage.getItem("theme");
-    var initialTheme;
     if (storedTheme == "dark" || (prefersDarkScheme.matches && storedTheme != "light")) {
-        initialTheme = "dark"
-    } else {
-        initialTheme = "light"
+        root.classList.add("dark-theme");
     }
 
-    if (initialTheme == "dark") {
-        btn.classList.add("fa-sun-o");
-        document.body.classList.add("dark-theme");
-    }
-    else {
-        btn.classList.add("fa-moon-o");
-        document.body.classList.remove("dark-theme");
+    function currentTheme() {
+        return root.classList.contains("dark-theme") ? "dark" : "light";
     }
 
-    // Listen for a click on the button
-    btn.addEventListener("click", function() {
-        document.body.classList.toggle("dark-theme");
-        var theme = document.body.classList.contains("dark-theme") ? "dark" : "light";
-        if (theme == "light") {
-            btn.classList.add("fa-moon-o");
-            btn.classList.remove("fa-sun-o");
-        } else {
-            btn.classList.remove("fa-moon-o");
-            btn.classList.add("fa-sun-o");
+    window.addEventListener("DOMContentLoaded", function() {
+        const btn = document.querySelector(".btn-toggle");
+
+        function updateIcon() {
+            btn.classList.toggle("fa-sun-o", currentTheme() == "dark");
+            btn.classList.toggle("fa-moon-o", currentTheme() == "light");
         }
-        // Finally, let's save the current preference to localStorage to keep using it
-        localStorage.setItem("theme", theme);
+        updateIcon();
+
+        btn.addEventListener("click", function() {
+            root.classList.toggle("dark-theme");
+            updateIcon();
+            localStorage.setItem("theme", currentTheme());
+        });
     });
 
     addEventListener("message", event => {
@@ -45,9 +36,8 @@ window.addEventListener('DOMContentLoaded', function() {
         }
         const message = {
             type: "set-theme",
-            theme: initialTheme == "light" ? "github-light" : "github-dark",
+            theme: currentTheme() == "light" ? "github-light" : "github-dark",
         };
-        const utterances = event.source;
-        utterances.postMessage(message, "https://utteranc.es");
+        event.source.postMessage(message, "https://utteranc.es");
     });
-});
+})();

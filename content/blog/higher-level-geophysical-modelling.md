@@ -86,20 +86,20 @@ The following plots are from [pyhpc-benchmarks](https://github.com/dionhaefner/p
 
 <figure style="max-width: 100%;">
     <a href="{static}/images/higher-level-geophysical-modelling/bench-equation_of_state-CPU.png">
-    <img src="{static}/images/higher-level-geophysical-modelling/bench-equation_of_state-CPU.png" style="max-width: 300px;">
+    <img src="{static}/images/higher-level-geophysical-modelling/bench-equation_of_state-CPU.png" style="max-width: min(300px, 100%);">
     </a>
     <a href="{static}/images/higher-level-geophysical-modelling/bench-equation_of_state-GPU.png">
-    <img src="{static}/images/higher-level-geophysical-modelling/bench-equation_of_state-GPU.png" style="max-width: 300px;">
+    <img src="{static}/images/higher-level-geophysical-modelling/bench-equation_of_state-GPU.png" style="max-width: min(300px, 100%);">
     </a>
     <figcaption>Performance of various Python frameworks on <a href="http://www.teos-10.org/software.htm">TEOS-10</a> equation of state. Numba performance is similar to that of the underlying Fortran code.</figcaption>
 </figure>
 
 <figure style="max-width: 100%;">
     <a href="{static}/images/higher-level-geophysical-modelling/bench-isoneutral_mixing-CPU.png">
-    <img src="{static}/images/higher-level-geophysical-modelling/bench-isoneutral_mixing-CPU.png" style="max-width: 300px;">
+    <img src="{static}/images/higher-level-geophysical-modelling/bench-isoneutral_mixing-CPU.png" style="max-width: min(300px, 100%);">
     </a>
     <a href="{static}/images/higher-level-geophysical-modelling/bench-isoneutral_mixing-GPU.png">
-    <img src="{static}/images/higher-level-geophysical-modelling/bench-isoneutral_mixing-GPU.png" style="max-width: 300px;">
+    <img src="{static}/images/higher-level-geophysical-modelling/bench-isoneutral_mixing-GPU.png" style="max-width: min(300px, 100%);">
     </a>
     <figcaption>Performance of various Python frameworks on Veros isoneutral mixing subroutine. Numba performance is similar to that of the underlying Fortran code.</figcaption>
 </figure>

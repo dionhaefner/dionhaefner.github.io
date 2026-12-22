@@ -18,9 +18,9 @@ $ pip install bayeshist
 
 <figure style="max-width: 100%">
     <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap;">
-    <img src="{static}/images/bayesian-histograms/samples.png" style="max-width: 300px;">
+    <img src="{static}/images/bayesian-histograms/samples.png" style="max-width: min(300px, 100%);">
     →
-    <img src="{static}/images/bayesian-histograms/bayesian-histogram-pruned.png" style="max-width: 300px;">
+    <img src="{static}/images/bayesian-histograms/bayesian-histogram-pruned.png" style="max-width: min(300px, 100%);">
     </div>
     <figcaption>(1) 1 million samples containing a binary rare event \(y\), depending on a parameter \(x\). This is what the model sees. (2) Bayesian histogram estimate of event rate \(p(y=1 \mid x)\)</figcaption>
 </figure>
@@ -43,22 +43,22 @@ In this post I will introduce the idea behind the method and explain how it work
 We are given a dataset of binary samples \\(y\\) and a parameter \\(x\\), and our task is to find out how the probability of \\(y=1\\) changes with \\(x\\), i.e., \\(p(y=1 \mid x)\\) (we call this the *event rate*). We decide to plot your samples up in a scatter plot, and what we get is this:
 
 <figure>
-    <img src="{static}/images/bayesian-histograms/samples.png" style="max-width: 350px;">
+    <img src="{static}/images/bayesian-histograms/samples.png" style="max-width: min(350px, 100%);">
     <figcaption>1 million binary samples. With only 1000 positive samples, \(y=1\) is a rare event.</figcaption>
 </figure>
 
 Unfortunately, this tells us nothing about \\(p(y=1 \mid x)\\). We can see that there are less positive samples for more extreme values of x, but there are also less *negative* samples. To see what's going on, we make a histogram next:
 
 <figure style="max-width: 100%">
-    <img src="{static}/images/bayesian-histograms/histograms.png" style="max-width: 300px;">
-    <img src="{static}/images/bayesian-histograms/histograms-normalized.png" style="max-width: 300px;">
+    <img src="{static}/images/bayesian-histograms/histograms.png" style="max-width: min(300px, 100%);">
+    <img src="{static}/images/bayesian-histograms/histograms-normalized.png" style="max-width: min(300px, 100%);">
     <figcaption>Histograms of positive and negative samples, raw counts (left) and normalized (right).</figcaption>
 </figure>
 
 Now we see that there are always a lot more negative than positive samples, and we also see that there seem to be some local peaks in the distribution of \\(y=1\\). But what we actually want is the frequency of \\(y=1\\) *relative to* \\(y=0\\). We can get a first estimate of \\(p(y=1 \mid x)\\) by computing the *ratio* of the 2 histograms:
 
 <figure>
-    <img src="{static}/images/bayesian-histograms/histogram-rate.png" style="max-width: 350px;">
+    <img src="{static}/images/bayesian-histograms/histogram-rate.png" style="max-width: min(350px, 100%);">
     <figcaption>A first estimate of the event rate \(p(y=1 \mid x)\).</figcaption>
 </figure>
 
@@ -116,7 +116,7 @@ plot_bayesian_histogram(bins, bin_posterior)
 ```
 
 <figure>
-    <img src="{static}/images/bayesian-histograms/bayesian-histogram-rate.png" style="max-width: 350px;">
+    <img src="{static}/images/bayesian-histograms/bayesian-histogram-rate.png" style="max-width: min(350px, 100%);">
     <figcaption>Bayesian histogram estimate of event rate \(p(y=1 \mid x)\).</figcaption>
 </figure>
 
@@ -203,7 +203,7 @@ Before I show you an example of a case where Bayesian histograms work well, let 
 With that out of the way, here is the result on the example above, and the true event rate that the samples are generated from:
 
 <figure>
-    <img src="{static}/images/bayesian-histograms/bayesian-histogram-comp.png" style="max-width: 350px;">
+    <img src="{static}/images/bayesian-histograms/bayesian-histogram-comp.png" style="max-width: min(350px, 100%);">
     <figcaption>In this case, a pruned Bayesian histogram is a good representation of the true event rate.</figcaption>
 </figure>
 
@@ -221,7 +221,7 @@ Unpruned histograms are a bit more faithful when it comes to regions with very l
 Finally, we can compare the performance of `bayeshist` to the Python package [`optbinning`](https://github.com/guillermo-navas-palencia/optbinning). `optbinning` is much more powerful and does a lot more than estimating binary event rates. But on this particular task, it looks like Bayesian histograms work better:
 
 <figure>
-    <img src="{static}/images/bayesian-histograms/optbinning-comparison.png" style="max-width: 350px;">
+    <img src="{static}/images/bayesian-histograms/optbinning-comparison.png" style="max-width: min(350px, 100%);">
     <figcaption>Compared to optbinning, Bayesian histograms are able to resolve both local peaks at full height.</figcaption>
 </figure>
 

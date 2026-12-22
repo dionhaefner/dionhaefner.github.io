@@ -6,8 +6,7 @@
         <meta charset="utf-8" />
         <meta name="generator" content="Pelican" />
 
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="{% block description %}{{ MAXWELL_SITE_DESCRIPTION }}{% endblock description %}">
         <link rel="icon" href="{{ SITEURL }}/favicon.ico">
 
@@ -40,7 +39,7 @@
         <!-- /Stylesheets -->
 
         <!-- JS -->
-        <script src="{{ SITEURL }}/theme/js/toggle-dark.js" language="javascript"></script>
+        <script src="{{ SITEURL }}/theme/js/toggle-dark.js"></script>
         {{ MAXWELL_EXTRA_JS }}
         <!-- /JS -->
 
@@ -73,7 +72,7 @@
 
 <body id="index" class="home">
         <header id="banner" class="body">
-          <a href="{{ SITEURL }}/"><span class="site-title">{{ SITENAME }}</span></a>{% if SITESUBTITLE %}<span class="site-subtitle">{{ SITESUBTITLE }}</span>{% endif %}<a class="btn-toggle fa" alt="Toggle theme"></a>
+          <a href="{{ SITEURL }}/"><span class="site-title">{{ SITENAME }}</span></a>{% if SITESUBTITLE %}<span class="site-subtitle">{{ SITESUBTITLE }}</span>{% endif %}<button type="button" class="btn-toggle fa" aria-label="Toggle dark theme"></button>
         </header><!-- /#banner -->
         {% block content %}
         {% endblock %}
