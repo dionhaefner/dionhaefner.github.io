@@ -324,17 +324,6 @@ header#banner a {
     cursor: pointer;
 }
 
-nav ul {
-    display: flex;
-    justify-content: space-evenly;
-    list-style-type: none;
-}
-
-nav ul li {
-    margin: 0 10px;
-    font-weight: 600;
-}
-
 footer.body {
     padding: 50px 0 20px 0;
     font-size: 85%;
@@ -419,10 +408,19 @@ footer.postmatter #download-source {
     font-size: 90%;
 }
 
-/* Pencil-style illustrations on the research page */
-img.illustration {
-    display: block;
-    width: 100%;
-    max-width: 640px;
-    margin: 1em auto 1.5em;
+/* Illustrations on the research page: images are used as masks, filled with the accent color */
+figure.illustration {
+    margin: 1em 0 1.5em;
+}
+
+figure.illustration div {
+    aspect-ratio: 1360 / 420;
+    background: var(--link);
+    -webkit-mask: var(--image) center / contain no-repeat;
+    mask: var(--image) center / contain no-repeat;
+}
+
+figure.illustration figcaption {
+    font-style: italic;
+    opacity: 0.7;
 }
