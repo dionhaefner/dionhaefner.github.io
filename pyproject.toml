@@ -1,0 +1,12 @@
+[project]
+name = "dionhaefner-website"
+version = "0.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "ipython",
+    # Keep notebook rendering compatible with current nbconvert releases.
+    "pelican-jupyter==0.10.0",
+    "pelican-render-math",
+    "pelican[markdown]",
+    "typogrify",
+]
