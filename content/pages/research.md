@@ -3,7 +3,7 @@ Status: hidden
 
 I want to know when differentiable solvers, neural surrogates, and equations learned from data beat the methods scientists and engineers already rely on, and I build the software it takes to find out. I'm pulled by enthusiasm for technology and data-driven methods, and pushed by frustration, because I want to finally see them live up to everyone's expectations (mine included) on something obviously useful.
 
-These are the main threads of my work. For a full list of publications, see my [academic CV](https://github.com/dionhaefner/cv/blob/main/generated/cv-academic.pdf?raw=true).
+These are the main threads of my work. For a full list of publications, see <a href="https://scholar.google.com/citations?user=8jzVkXEAAAAJ" target="_blank">Google Scholar</a> or my [academic CV](https://github.com/dionhaefner/cv/blob/main/generated/cv-academic.pdf?raw=true).
 
 ## Differentiable systems
 
