@@ -69,7 +69,7 @@ def differentiable_systems():
         for f in (0, 0.5):  # fill the gaps between steps
             q = p - f * dt * v
             # weight by speed, so that every stretch of a path is equally dark
-            canvas.splat(W / 2 + (q[:, 0] + 0.35) * 200, H / 2 + q[:, 1] * 200, np.hypot(*v.T))
+            canvas.splat(W / 2 + (q[:, 0] - 0.25) * 200, H / 2 + q[:, 1] * 200, np.hypot(*v.T))
     canvas.save("differentiable-systems", contrast=40, gamma=1.4)
 
 
