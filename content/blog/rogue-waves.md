@@ -126,7 +126,7 @@ We take the raw measurements and fit a random forest classifier on it with a fix
     <figcaption>Distribution of sea state parameters in the three clusters with the highest rogue wave risk, compared to all sea states with a crest-trough correlation above 0.75.</figcaption>
 </figure>
 
-So, did we find the white whale? Not really. The riskiest clusters have a rogue wave probability of about $2.5 \times 10^{-4}$, which is only about 2 to 3 times higher than average. All of them have a high crest-trough correlation and a relatively narrow directional spread, but are otherwise unremarkable. Their kurtosis, for example, looks just like everywhere else. As far as our data is concerned, there are no hidden corners of the ocean where rogue waves become dramatically more likely.
+So, did we find the white whale? Not really. The riskiest clusters have a rogue wave probability of about $2.5 \times 10^{-4}$, which is only a few times higher than average. All of them are long, gentle swells with a high crest-trough correlation, low steepness, and a narrow directional spread. Their kurtosis, on the other hand, looks just like everywhere else. As far as our data is concerned, there are no hidden corners of the ocean where rogue waves become dramatically more likely.
 
 ## From association to causation
 
@@ -145,7 +145,7 @@ Next, we trained an ensemble of neural networks on different subsets of these pa
 
 The winning model uses five parameters: crest-trough correlation, steepness, relative water depth, directional spread, and spectral bandwidth. Leaving out crest-trough correlation leads to catastrophic results, even when other bandwidth measures take its place.
 
-Finally, we distilled the neural network into an equation through symbolic regression with [PySR](https://github.com/MilesCranmer/PySR). The result is a single exponential with five terms, each of which can be interpreted in the context of wave theory. The leading term is $-12 + 3.8\,r$, where $r$ is the crest-trough correlation. For comparison, expanding the Tayfun distribution around $r = 1$ gives $-12 + 4r$, so the model rediscovered existing theory purely from data. The remaining terms encode the effect of directional spread, weakly nonlinear effects in steep seas, and the role of water depth.
+Finally, we distilled the neural network into an equation through symbolic regression with [PySR](https://github.com/MilesCranmer/PySR). The result is a single exponential with five terms, most of which can be interpreted in the context of wave theory. The leading term is $-12 + 3.8\,r$, where $r$ is the crest-trough correlation. For comparison, expanding the Tayfun distribution around $r = 1$ gives $-12 + 4r$, so the model rediscovered existing theory purely from data. The remaining terms encode the effect of directional spread, weakly nonlinear effects in steep seas, and the role of water depth, and one of them may just be an artifact of our sensors.
 
 Both the neural network and the equation predict rogue waves at unseen buoy stations better than existing wave theory, in all subsets of the data but one (very shallow water). And the equation is only marginally worse than the neural network it was distilled from.
 
