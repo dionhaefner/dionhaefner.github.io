@@ -101,5 +101,28 @@ EXTRA_PATH_METADATA = {
     "extra/README": {"path": "README.md"}
 }
 
+# Posts published elsewhere, listed alongside the blog on the homepage
+EXTERNAL_ARTICLES = [
+    {
+        "date": "2026-10-25",
+        "title": "Fast, GPU-native differentiable physics and beyond with Tesseract",
+        "url": "https://docs.pasteurlabs.ai/projects/tesseract-core/latest/blog/2026-10-25-gpu-native-interop/",
+        "source": "Tesseract blog",
+        "featured": True,
+    },
+    {
+        "date": "2026-07-09",
+        "title": "Differentiable Fortran with LFortran and Enzyme",
+        "url": "https://docs.pasteurlabs.ai/projects/tesseract-core/latest/blog/2026-07-09-enzyme-lfortran-autodiff/",
+        "source": "Tesseract blog",
+    },
+    {
+        "date": "2025-06-30",
+        "title": "New demo: Pipeline-level autodiff with Tesseracts",
+        "url": "https://docs.pasteurlabs.ai/projects/tesseract-core/latest/blog/2025-06-30-pipeline-autodiff/",
+        "source": "Tesseract blog",
+    },
+]
+
 # Comments
 MAXWELL_UTTERANCES_REPO = "dionhaefner/blog-comments"
