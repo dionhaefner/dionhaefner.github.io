@@ -44,7 +44,7 @@ I built <a href="https://github.com/team-ocean/veros" target="_blank">Veros</a>,
 
 ## Equation discovery
 
-<img class="illustration" src="{static}/images/research/equation-discovery.svg" alt="Sketch of a cloud of data points distilled into a short equation">
+<img class="illustration" src="{static}/images/research/equation-discovery.svg" alt="Sketch of a cloud of noisy observations distilled into a single clean curve">
 
 For my PhD, I set out to find what causes rogue waves in the real ocean, using four billion waves measured by buoys. We started from a causal graph of the candidate mechanisms, trained neural networks on the parameters it allowed, picked the model that behaved most consistently across physical regimes, and distilled it into a short equation with symbolic regression. The equation predicts rogue waves at unseen buoy stations better than existing wave theory in almost every regime we tested, and its leading term rediscovers a classic result from linear wave theory.
 
