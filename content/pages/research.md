@@ -7,10 +7,7 @@ These are the main threads of my work. For a full list of publications, see <a h
 
 ## Differentiable systems
 
-<figure class="illustration">
-    <div role="img" aria-label="Paths of an optimizer from many starting points, folding around hills and meeting in one optimum" style="--image: url(/images/research/differentiable-systems.webp)"></div>
-    <figcaption>Gradient descent with momentum. All 1,500 starting points find their way around the hills to the same optimum.</figcaption>
-</figure>
+<div class="illustration" role="img" aria-label="Paths of an optimizer from many starting points, folding around hills and meeting in one optimum" style="--image: url(/images/research/differentiable-systems.webp)"></div>
 
 Real engineering workflows chain CAD, meshing, one or more solvers, and post-processing, usually written in different languages and run on different hardware. We call such a chain a differentiable system once gradients can flow through all of it. I created <a href="https://github.com/pasteurlabs/tesseract-core" target="_blank">Tesseract</a> to make that practical. It wraps each tool as a component that exposes its derivatives, no matter how they are computed.
 
@@ -25,10 +22,7 @@ Once the gradients exist, the interesting question is when they are worth having
 
 ## Learned simulators
 
-<figure class="illustration">
-    <div role="img" aria-label="Two nearly identical butterfly-shaped Lorenz attractors side by side" style="--image: url(/images/research/learned-simulators.webp)"></div>
-    <figcaption>The Lorenz system (left), and a small neural network trained to imitate it (right).</figcaption>
-</figure>
+<div class="illustration" role="img" aria-label="A folded, veil-like attractor traced out by a small neural network that is fed its own output" style="--image: url(/images/research/learned-simulators.webp)"></div>
 
 A neural surrogate can be far cheaper to run than the solver it replaces, but it only earns back its training cost if it gets used many times. My bet is that surrogates generalize when they learn physics rather than a particular problem setup, which makes them reusable across problems. So far, we have built surrogates of ice-age climate simulations that reproduce how the Atlantic overturning circulation collapses and recovers, and of the meshing and simulation steps in shape optimization.
 
@@ -39,10 +33,7 @@ A neural surrogate can be far cheaper to run than the solver it replaces, but it
 
 ## Differentiable Earth system models
 
-<figure class="illustration">
-    <div role="img" aria-label="Swirling eddies traced out by particles in a turbulent flow" style="--image: url(/images/research/earth-system-models.webp)"></div>
-    <figcaption>Tracers stirred by simulated two-dimensional turbulence.</figcaption>
-</figure>
+<div class="illustration" role="img" aria-label="Swirling eddies traced out by particles in a turbulent flow" style="--image: url(/images/research/earth-system-models.webp)"></div>
 
 I built <a href="https://github.com/team-ocean/veros" target="_blank">Veros</a>, a global ocean model written in Python that runs on GPUs through JAX, and co-created <a href="https://github.com/mpi4jax/mpi4jax" target="_blank">mpi4jax</a> to scale it across many machines. Making a climate model differentiable is only the start. Using its gradients for something meaningful runs into chaotic dynamics, non-smooth parameterizations, and sparse observations. Those are the problems I'm working on with collaborators at the Niels Bohr Institute.
 
@@ -54,10 +45,7 @@ I built <a href="https://github.com/team-ocean/veros" target="_blank">Veros</a>,
 
 ## Equation discovery
 
-<figure class="illustration">
-    <div role="img" aria-label="Many random waves that look noisy far from the center and collapse onto a single curve around a high crest" style="--image: url(/images/research/equation-discovery.webp)"></div>
-    <figcaption>Random linear waves that share one extreme crest. Close to it, they all take the same shape.</figcaption>
-</figure>
+<div class="illustration" role="img" aria-label="Ocean wave rays that random currents focus into bright, branching paths" style="--image: url(/images/research/equation-discovery.webp)"></div>
 
 Some problems have plenty of data but no settled theory, and machine learning can help find the missing equation. For my PhD, I set out to find what causes rogue waves in the real ocean. Starting from a causal graph of the candidate mechanisms, we trained neural networks on 1.4 billion waves measured by buoys, picked the model that best balanced accuracy with consistency across physical regimes, and distilled it into a short equation with symbolic regression. The equation predicts rogue waves at unseen buoy stations better than existing wave theory in almost every regime we tested, and its leading term rediscovers a classic result from linear wave theory.
 

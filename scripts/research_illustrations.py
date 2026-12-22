@@ -73,53 +73,34 @@ def differentiable_systems():
     canvas.save("differentiable-systems", contrast=40, gamma=1.4)
 
 
-def lorenz(u):
-    x, y, z = u.T
-    return np.stack([10 * (y - x), x * (28 - z) - y, x * y - 8 / 3 * z], 1)
-
-
-def lorenz_step(u, dt=0.01):
-    k1 = lorenz(u)
-    k2 = lorenz(u + dt / 2 * k1)
-    k3 = lorenz(u + dt / 2 * k2)
-    k4 = lorenz(u + dt * k3)
-    return u + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
-
-
 def learned_simulators():
-    """The Lorenz system (left), and a small neural network trained to imitate it (right)."""
+    """A small neural network with sine activations, fed its own output over and over."""
     rng = np.random.default_rng(0)
     canvas = Canvas()
+    # picked from random networks for its attractor
+    weights_in = np.array([[-0.259, 1.271, 0.942], [-1.518, -0.301, -1.696]])
+    bias = np.array([-2.082, 0.128, 0.343])
+    weights_out = np.array([[1.080, -1.319], [-0.374, 2.532], [-0.640, 0.242]])
 
-    def rollout(step, n, steps, spinup):
-        u = rng.normal([0, 0, 25], [8, 8, 8], (n, 3))
-        out = []
-        for i in range(steps + spinup):
-            u = step(u)
-            if i >= spinup:
-                out.append(u)
-        return np.array(out)
+    x = rng.normal(scale=0.01, size=(60000, 2))
+    path = []
+    for i in range(190):
+        x = np.sin(x @ weights_in + bias) @ weights_out
+        if i >= 60:  # let all points settle on the attractor first
+            path.append(x)
+    # leave out the few points that end up stuck at a fixed point
+    moving = np.linalg.norm(path[-1] - path[-2], axis=1) > 1e-2
+    path = np.concatenate([x[moving] for x in path])
 
-    # one hidden layer with random weights, output layer fitted by ridge regression
-    train = rollout(lorenz_step, 200, 200, 300).reshape(-1, 3)
-    mean, std = train.mean(0), train.std(0)
-    A, b = rng.normal(0, 0.45, (3, 300)), rng.uniform(-2, 2, 300)
-
-    def features(u):
-        s = (u - mean) / std
-        return np.concatenate([np.tanh(s @ A + b), s, np.ones((len(s), 1))], 1)
-
-    F = features(train)
-    coef = np.linalg.solve(F.T @ F + 1e-6 * np.eye(F.shape[1]), F.T @ (lorenz_step(train) - train))
-
-    for step, center in [(lorenz_step, 0.27), (lambda u: u + features(u) @ coef, 0.73)]:
-        path = rollout(step, 60, 2500, 200)
-        for f in np.linspace(0, 1, 12, endpoint=False):  # fill the gaps between steps
-            q = (1 - f) * path[:-1] + f * path[1:]
-            x = W * center + (0.8 * q[..., 0] + 0.35 * q[..., 1]) * 11
-            y = H / 2 - (q[..., 2] - 25) * 8.2
-            canvas.splat(x.ravel(), y.ravel())
-    canvas.save("learned-simulators", contrast=25, gamma=1.25)
+    # align the long side of the attractor with the image, and fit it
+    path -= path.mean(0)
+    axes = np.linalg.svd(path[::60], full_matrices=False)[2]
+    path = path @ (axes * np.sign(axes[:, :1])).T  # the sign of the axes is arbitrary
+    low, high = path.min(0), path.max(0)
+    scale = min(W * 0.92 / (high - low)[0], H * 0.95 / (high - low)[1])
+    path = (path - (low + high) / 2) * scale
+    canvas.splat(W / 2 + path[:, 0], H / 2 + path[:, 1])
+    canvas.save("learned-simulators", contrast=30, gamma=1.2)
 
 
 def earth_system_models():
@@ -165,26 +146,31 @@ def earth_system_models():
 
 
 def equation_discovery():
-    """Random linear waves that share one extreme crest, and converge to the same shape around it."""
-    rng = np.random.default_rng(2)
+    """Rays of ocean waves, focused into branches by weak random currents."""
+    rng = np.random.default_rng(21)
     canvas = Canvas()
-    t = np.linspace(-34, 34, 5 * W)
-    omega = np.linspace(0.4, 2.2, 160)
-    spectrum = np.exp(-((omega - 1) ** 2) / (2 * np.where(omega < 1, 0.12, 0.22) ** 2))
-    spectrum /= spectrum.sum()
-    c, s = np.cos(omega[:, None] * t), np.sin(omega[:, None] * t)
-    shape = spectrum @ c  # autocorrelation function
-    slope = (spectrum * omega) @ s
-    m2 = (spectrum * omega**2).sum()
-    x = (t - t[0]) / (t[-1] - t[0]) * (W - 1)
-    fade = np.exp(-((t / 21) ** 4))
-    for _ in range(260):
-        a, b = rng.normal(size=(2, len(omega))) * np.sqrt(spectrum)
-        sea = a @ c + b @ s
-        # condition on a crest of fixed height at t = 0
-        sea = sea - (a.sum()) * shape - (b @ omega) / m2 * slope + 4.4 * shape
-        canvas.splat(x, H * 0.48 - sea * 40, fade * np.hypot(1, np.gradient(sea * 40, x)))
-    canvas.save("equation-discovery", contrast=60, gamma=1.5)
+    nx, ny, strength, scale = 1024, 512, 0.03, 16
+    kx = 2 * np.pi * np.fft.rfftfreq(nx)[None, :]
+    ky = 2 * np.pi * np.fft.fftfreq(ny)[:, None]
+    field = np.fft.rfft2(rng.normal(size=(ny, nx))) * np.exp(-(kx**2 + ky**2) * scale**2 / 4)
+    field *= strength / np.fft.irfft2(field, (ny, nx)).std()
+    slope_x = np.fft.irfft2(1j * kx * field, (ny, nx))
+    slope_y = np.fft.irfft2(1j * ky * field, (ny, nx))
+
+    n = 60000
+    x, y = np.full(n, 30.0), ny / 2 + rng.normal(size=n) * 45
+    u, v = np.ones(n), np.zeros(n)
+    for _ in range(1950):
+        ix, iy = x.astype(int) % nx, y.astype(int) % ny
+        u -= 0.5 * slope_x[iy, ix]
+        v -= 0.5 * slope_y[iy, ix]
+        x += 0.5 * u
+        y += 0.5 * v
+        px, py = (x - 20) * W / 960, (y - ny / 2) * W / 960
+        # fade out towards the edges of the image
+        fade = ((np.maximum(560 - x, 0) / 440) ** 8 + (np.maximum(x - 560, 0) / 280) ** 4 + (py / 195) ** 8)
+        canvas.splat(px, H / 2 + py, np.exp(-fade))
+    canvas.save("equation-discovery", contrast=14, gamma=1.4)
 
 
 if __name__ == "__main__":

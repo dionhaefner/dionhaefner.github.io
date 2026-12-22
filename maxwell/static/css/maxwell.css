@@ -409,11 +409,8 @@ footer.postmatter #download-source {
 }
 
 /* Illustrations on the research page: images are used as masks, filled with the accent color */
-figure.illustration {
+.illustration {
     margin: 1em 0 1.5em;
-}
-
-figure.illustration div {
     aspect-ratio: 1360 / 420;
     background: var(--link);
     -webkit-mask: var(--image) center / contain no-repeat;
@@ -425,12 +422,7 @@ figure.illustration div {
 }
 
 @media (forced-colors: active) {
-    figure.illustration div {
+    .illustration {
         background: CanvasText;
     }
-}
-
-figure.illustration figcaption {
-    font-style: italic;
-    opacity: 0.7;
 }
