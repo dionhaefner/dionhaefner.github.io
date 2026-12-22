@@ -5,11 +5,11 @@ For talks and events, feel free to use either of these bios and the photo below.
 
 ## Short
 
-Dion Häfner leads R&D at Pasteur Labs, where he works out when differentiable and learned simulation beats established methods. He created Tesseract, an open-source framework for differentiable scientific computing, and the GPU-accelerated ocean model Veros, and holds a PhD in physical oceanography from the University of Copenhagen.
+Dion Häfner leads R&D at Pasteur Labs, where he works out when differentiable and learned simulators beat established methods. He created Tesseract, an open-source framework for differentiable scientific computing, and the GPU-accelerated ocean model Veros, and holds a PhD in physical oceanography from the University of Copenhagen.
 
 ## Long
 
-Dion Häfner leads R&D at Pasteur Labs, where he works out when differentiable and learned simulation beats established methods in engineering and the Earth sciences. His best-known work includes Tesseract, an open-source framework that makes pipelines of heterogeneous scientific software differentiable end to end, and Veros, a GPU-accelerated ocean model written in Python. Building on his PhD in physical oceanography at the University of Copenhagen, he used machine learning to derive an equation for the risk of rogue waves in the real ocean (PNAS, 2023). He still works with collaborators there on differentiable ocean and climate models, and his team at Pasteur Labs released Mosaic, a NeurIPS benchmark of differentiable physics solvers.
+Dion Häfner leads R&D at Pasteur Labs, where he works out when differentiable and learned simulators beat established methods. His best-known work includes Tesseract, an open-source framework that makes pipelines of heterogeneous scientific software differentiable end to end, and Veros, a GPU-accelerated, differentiable ocean model written in Python, not to mention dozens of other open-source projects. Dion holds a PhD in physical oceanography from the University of Copenhagen, where he still collaborates on differentiable ocean and climate models.
 
 ## Photo
 
