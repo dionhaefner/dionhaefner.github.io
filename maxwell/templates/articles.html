@@ -22,9 +22,9 @@
         <article class="hentry">
             <span class="entry-title">
                 {% if item.source %}
-                <a href="{{ item.url }}" target="_blank" title="Published on the {{ item.source }}">{{ item.title }}</a>{% if item.featured %}<span class="post-featured" title="Start here">&#9733;</span>{% endif %} <span class="post-source">&#8599; {{ item.source }}</span>
+                <a href="{{ item.url }}" target="_blank" title="Published on the {{ item.source }}">{% if item.featured %}<strong>{{ item.title }}</strong>{% else %}{{ item.title }}{% endif %}</a> <span class="post-source">&#8599; {{ item.source }}</span>
                 {% else %}
-                <a href="{{ item.url }}" rel="bookmark" title="Permalink to {{ item.title|striptags }}">{{ item.title }}</a>{% if item.featured %}<span class="post-featured" title="Start here">&#9733;</span>{% endif %}
+                <a href="{{ item.url }}" rel="bookmark" title="Permalink to {{ item.title|striptags }}">{% if item.featured %}<strong>{{ item.title }}</strong>{% else %}{{ item.title }}{% endif %}</a>
                 {% endif %}
             </span>
         </article>

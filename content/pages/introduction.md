@@ -2,7 +2,7 @@ Title: Hey!
 Status: hidden
 Save_as:
 
-I'm Dion, a programming scientist and scientific programmer. I lead R&D at <a href="https://pasteurlabs.ai" target="_blank">Pasteur Labs</a>, where we build differentiable and learned simulators and try to find out when they're worth the trouble. Before that, I was a physical oceanographer at the Niels Bohr Institute in Copenhagen, and I still work with people there on ocean and climate models.
+I'm Dion, a programming scientist and scientific programmer. I care about building tools that help people understand and navigate the physical world. At <a href="https://pasteurlabs.ai" target="_blank">Pasteur Labs</a>, I lead R&D on differentiable and learned simulators, and on finding out where they live up to their promise. Before that, I was a physical oceanographer at the Niels Bohr Institute in Copenhagen, and I still work with people there on ocean and climate models.
 
 If you want to learn more about me:
 
@@ -12,4 +12,4 @@ If you want to learn more about me:
 - See my scientific publications on <a href="https://scholar.google.com/citations?user=8jzVkXEAAAAJ" target="_blank">Google scholar</a> <span class="fa fa-graduation-cap"></span>
 - And, of course, follow my playlists on <a href="https://open.spotify.com/user/1214862881" target="_blank">Spotify</a> <span class="fa fa-spotify"></span> !
 
-*The following is what the heat death of the blogoverse looks like. If you only read one post, pick one with a ★.*
+*The following is what the heat death of the blogoverse looks like.*
