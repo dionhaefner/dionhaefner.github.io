@@ -10,6 +10,7 @@ If you want to learn more about me:
 - Reach out via <a href="https://x.com/dionhaefner" target="_blank">X</a> <span class="fa fa-twitter"></span> or <a href="https://linkedin.com/in/dionhaefner" target="_blank">LinkedIn</a> <span class="fa fa-linkedin"></span>
 - Check out my [CV](https://github.com/dionhaefner/cv/blob/main/generated/cv.pdf?raw=true) or [résumé](https://github.com/dionhaefner/cv/blob/main/generated/resume.pdf?raw=true) <span class="fa fa-file"></span>
 - See my scientific publications on <a href="https://scholar.google.com/citations?user=8jzVkXEAAAAJ" target="_blank">Google scholar</a> <span class="fa fa-graduation-cap"></span>
+- Organizing a talk? Grab my [bio and photo]({filename}/pages/bio.md) <span class="fa fa-microphone"></span>
 - And, of course, follow my playlists on <a href="https://open.spotify.com/user/1214862881" target="_blank">Spotify</a> <span class="fa fa-spotify"></span> !
 
 *The following is what the heat death of the blogoverse looks like.*
