@@ -2,6 +2,7 @@ Title: The totally reasonable effectiveness of execution-driven science
 Date: 2025-04-02
 Tags: Science
 Author: Dion
+Featured: true
 related_posts:
 
 This post has originally been published on [**Pasteur Labs Insights**](https://pasteurlabs.ai/insights/execution-driven-science).
