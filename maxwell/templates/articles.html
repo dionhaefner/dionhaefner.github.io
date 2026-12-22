@@ -5,7 +5,7 @@
         "date": article.date.strftime("%Y-%m-%d"),
         "title": article.title ~ (" &mdash; " ~ article.subtitle if article.subtitle else ""),
         "url": SITEURL ~ "/" ~ article.url,
-        "featured": article.featured | default(false),
+        "featured": (article.featured | default("") | lower) == "true",
     }] %}
 {% endfor %}
 {% if articles_page.number == 1 %}
