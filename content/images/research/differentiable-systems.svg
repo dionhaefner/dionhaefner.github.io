@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" role="img" aria-label="A chain of tools, from geometry to mesh to solver to objective, with a gradient flowing back through all of them">
+<defs>
+  <filter id="pencil" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="pencil2" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="23" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M1,1 L9,5 L1,9" fill="none" stroke="#8c919a" stroke-width="1.6" stroke-linecap="round"/>
+  </marker>
+  <marker id="head-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M1,1 L9,5 L1,9" fill="none" stroke="#df2043" stroke-width="1.6" stroke-linecap="round"/>
+  </marker>
+</defs>
+<g id="art" filter="url(#pencil)" fill="none" stroke="#8c919a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="24" y="70" width="124" height="78" rx="10"/>
+<rect x="180" y="70" width="124" height="78" rx="10"/>
+<rect x="336" y="70" width="124" height="78" rx="10"/>
+<rect x="492" y="70" width="124" height="78" rx="10"/>
+<line x1="152" y1="109" x2="174" y2="109" marker-end="url(#head)"/>
+<line x1="308" y1="109" x2="330" y2="109" marker-end="url(#head)"/>
+<line x1="464" y1="109" x2="486" y2="109" marker-end="url(#head)"/>
+<path d="M70,96 h26 v26 h-26 z M82,86 h26 v26 h-26 z M70,96 L82,86 M96,96 L108,86 M96,122 L108,112 M70,122 L82,112"/>
+<path d="M205,88 h74 v42 h-74 z M230,88 v42 M255,88 v42 M205,109 h74 M205,88 L230,109 L255,88 L279,109 M205,109 L230,130 L255,109 L279,130"/>
+<polyline points="354.0,94.0 355.5,94.8 357.1,95.5 358.6,96.3 360.1,96.9 361.7,97.5 363.2,98.0 364.7,98.5 366.3,98.8 367.8,98.9 369.3,99.0 370.9,98.9 372.4,98.8 373.9,98.5 375.5,98.0 377.0,97.5 378.5,96.9 380.1,96.3 381.6,95.5 383.1,94.8 384.7,94.0 386.2,93.2 387.7,92.5 389.3,91.7 390.8,91.1 392.3,90.5 393.9,90.0 395.4,89.5 396.9,89.2 398.5,89.1 400.0,89.0 401.5,89.1 403.1,89.2 404.6,89.5 406.1,90.0 407.7,90.5 409.2,91.1 410.7,91.7 412.3,92.5 413.8,93.2 415.3,94.0 416.9,94.8 418.4,95.5 419.9,96.3 421.5,96.9 423.0,97.5 424.5,98.0 426.1,98.5 427.6,98.8 429.1,98.9 430.7,99.0 432.2,98.9 433.7,98.8 435.3,98.5 436.8,98.0 438.3,97.5 439.9,96.9 441.4,96.3 442.9,95.5 444.5,94.8 446.0,94.0"/>
+<polyline points="354.0,113.7 355.5,113.9 357.1,114.0 358.6,114.0 360.1,113.8 361.7,113.6 363.2,113.2 364.7,112.7 366.3,112.2 367.8,111.5 369.3,110.8 370.9,110.1 372.4,109.3 373.9,108.5 375.5,107.7 377.0,107.0 378.5,106.3 380.1,105.7 381.6,105.1 383.1,104.7 384.7,104.3 386.2,104.1 387.7,104.0 389.3,104.0 390.8,104.2 392.3,104.4 393.9,104.8 395.4,105.3 396.9,105.8 398.5,106.5 400.0,107.2 401.5,107.9 403.1,108.7 404.6,109.5 406.1,110.3 407.7,111.0 409.2,111.7 410.7,112.3 412.3,112.9 413.8,113.3 415.3,113.7 416.9,113.9 418.4,114.0 419.9,114.0 421.5,113.8 423.0,113.6 424.5,113.2 426.1,112.7 427.6,112.2 429.1,111.5 430.7,110.8 432.2,110.1 433.7,109.3 435.3,108.5 436.8,107.7 438.3,107.0 439.9,106.3 441.4,105.7 442.9,105.1 444.5,104.7 446.0,104.3"/>
+<polyline points="354.0,127.4 355.5,126.8 357.1,126.1 358.6,125.3 360.1,124.6 361.7,123.8 363.2,123.0 364.7,122.2 366.3,121.5 367.8,120.9 369.3,120.3 370.9,119.8 372.4,119.4 373.9,119.2 375.5,119.0 377.0,119.0 378.5,119.1 380.1,119.3 381.6,119.6 383.1,120.1 384.7,120.6 386.2,121.2 387.7,121.9 389.3,122.7 390.8,123.4 392.3,124.2 393.9,125.0 395.4,125.8 396.9,126.5 398.5,127.1 400.0,127.7 401.5,128.2 403.1,128.6 404.6,128.8 406.1,129.0 407.7,129.0 409.2,128.9 410.7,128.7 412.3,128.4 413.8,127.9 415.3,127.4 416.9,126.8 418.4,126.1 419.9,125.3 421.5,124.6 423.0,123.8 424.5,123.0 426.1,122.2 427.6,121.5 429.1,120.9 430.7,120.3 432.2,119.8 433.7,119.4 435.3,119.2 436.8,119.0 438.3,119.0 439.9,119.1 441.4,119.3 442.9,119.6 444.5,120.1 446.0,120.6"/>
+<text x="554" y="118" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="26" fill="#8c919a" stroke="none" text-anchor="middle">J(θ)</text>
+<text x="86" y="170" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#8c919a" stroke="none" text-anchor="middle">geometry</text>
+<text x="242" y="170" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#8c919a" stroke="none" text-anchor="middle">mesh</text>
+<text x="398" y="170" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#8c919a" stroke="none" text-anchor="middle">solver</text>
+<text x="554" y="170" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#8c919a" stroke="none" text-anchor="middle">objective</text>
+<path d="M554,64 C500,6 140,6 86,64" stroke="#df2043" stroke-dasharray="7 7" marker-end="url(#head-accent)"/>
+<text x="320" y="52" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="24" fill="#df2043" stroke="none" text-anchor="middle">∇</text>
+</g>
+<use href="#art" filter="url(#pencil2)" opacity="0.35" transform="translate(1.5 1)"/>
+</svg>

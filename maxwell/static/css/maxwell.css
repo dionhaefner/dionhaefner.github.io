@@ -401,3 +401,12 @@ footer.postmatter #download-source {
     opacity: 0.6;
     white-space: nowrap;
 }
+
+/* Pencil-style illustrations on the research page */
+img.illustration {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    margin: 1em auto 1.5em;
+}
+

@@ -6,10 +6,7 @@ These are the threads I'm working on, roughly from most to least active. For a f
 
 ## Differentiable systems
 
-<figure>
-    <img src="{static}/images/research/mosaic-topology-optimization.jpg" alt="The same topology optimization result from five differentiable solvers, with wall times between 31 seconds and 26 minutes">
-    <figcaption>One topology optimization problem, five differentiable finite-element solvers: nearly identical designs, wall times between 31 seconds and 26 minutes. From <a href="https://github.com/pasteurlabs/mosaic" target="_blank">Mosaic</a>.</figcaption>
-</figure>
+<img class="illustration" src="{static}/images/research/differentiable-systems.svg" alt="Sketch of a chain of tools from geometry to objective, with a gradient flowing back through all of them">
 
 Real engineering workflows chain CAD, meshing, one or more solvers, and post-processing, usually written in different languages and run on different hardware. We call such a chain a differentiable system once gradients can flow through all of it. I created <a href="https://github.com/pasteurlabs/tesseract-core" target="_blank">Tesseract</a> to make that practical. It wraps each tool as a component that exposes its derivatives, no matter how they are computed.
 
@@ -24,6 +21,8 @@ Once the gradients exist, the interesting question is when they are worth having
 
 ## Learned simulators
 
+<img class="illustration" src="{static}/images/research/learned-simulators.svg" alt="Sketch of an expensive solver teaching a small neural network that is reused on many problems">
+
 A neural surrogate can be far cheaper to run than the solver it replaces, but it only earns back its training cost if it gets used many times. My bet is that surrogates generalize when they learn physics rather than a particular problem setup, which makes them reusable across problems. Recent work includes a surrogate of ice-age climate simulations that reproduces how the Atlantic overturning circulation collapses and recovers, and a surrogate-based pipeline for shape optimization.
 
 **Selected work**
@@ -33,10 +32,7 @@ A neural surrogate can be far cheaper to run than the solver it replaces, but it
 
 ## Differentiable Earth system models
 
-<figure>
-    <img src="{static}/images/veros-jax/01deg-surface-speed.png" alt="Global map of ocean surface current speed from a high-resolution Veros simulation">
-    <figcaption>Surface currents in a 0.1° global ocean simulation with Veros, run on 16 GPUs.</figcaption>
-</figure>
+<img class="illustration" src="{static}/images/research/earth-system-models.svg" alt="Sketch of a globe with ocean eddies and a chaotic time series that diverges from a perturbed twin">
 
 I built <a href="https://github.com/team-ocean/veros" target="_blank">Veros</a>, a global ocean model written in Python that runs on GPUs through JAX, and co-created <a href="https://github.com/mpi4jax/mpi4jax" target="_blank">mpi4jax</a> to scale it across many machines. Differentiable climate models are now within reach, but using their gradients for something meaningful runs into chaotic dynamics, non-smooth parameterizations, and sparse observations. Those are the problems I'm working on with collaborators at the Niels Bohr Institute.
 
@@ -48,10 +44,7 @@ I built <a href="https://github.com/team-ocean/veros" target="_blank">Veros</a>,
 
 ## Equation discovery
 
-<figure>
-    <img src="{static}/images/research/rogue-wave-discovery.png" alt="Workflow from buoy data through causal analysis, neural networks, and symbolic regression to an equation for rogue wave risk">
-    <figcaption>From buoy data to an equation for rogue wave risk. From Häfner et al., <a href="https://doi.org/10.1073/pnas.2306275120" target="_blank">PNAS (2023)</a>.</figcaption>
-</figure>
+<img class="illustration" src="{static}/images/research/equation-discovery.svg" alt="Sketch of a cloud of data points distilled into a short equation">
 
 For my PhD, I set out to find what causes rogue waves in the real ocean, using four billion waves measured by buoys. We started from a causal graph of the candidate mechanisms, trained neural networks on the parameters it allowed, picked the model that behaved most consistently across physical regimes, and distilled it into a short equation with symbolic regression. The equation predicts rogue waves at unseen buoy stations better than existing wave theory in almost every regime we tested, and its leading term rediscovers a classic result from linear wave theory.
 
